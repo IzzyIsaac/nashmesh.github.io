@@ -34,9 +34,9 @@
 <li><div class="meshcore-step-text">Set the advert path hash to 2 bytes, and confirm repeating is enabled (if it reports off on an intended repeater, set it on using the configurator). The setting only controls the repeater’s own adverts; firmware 1.14+ forwards all supported hash sizes.</div>
 <div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set path.hash.mode 1</code></pre></div>
 <div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">get repeat</code></pre></div></li>
-<li><div class="meshcore-step-text">Set the NashMesh advert intervals (local 60 minutes, flood 3 hours).</div>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set advert.interval 60</code></pre></div>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set flood.advert.interval 3</code></pre></div></li>
+<li><div class="meshcore-step-text">Set the proposed NashMesh repeater advert intervals: turn off automatic zero-hop adverts and send a flood advert every 47 hours. This follows the current firmware default and reduces shared airtime on the interconnected eastern mesh.</div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set advert.interval 0</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set flood.advert.interval 47</code></pre></div></li>
 <li><div class="meshcore-step-text">Set public owner contact information (replace the example). Check the clock before deployment; use the remote app’s clock sync if needed.</div>
 <div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set owner.info N0CALL | contact | site name</code></pre></div></li>
 <li><div class="meshcore-step-text">Send an advert, then confirm the repeater is discovered and you can log in over the mesh using your new password. Export the final configuration and store the identity securely.</div></li>
@@ -487,8 +487,8 @@
 
 <div class="fc-card-header">
   <div class="fc-badges">
-    <span class="fc-badge fc-badge--green">ZERO-HOP <strong>60 min</strong></span>
-    <span class="fc-badge fc-badge--green">FLOOD <strong>3h</strong></span>
+    <span class="fc-badge fc-badge--green">ZERO-HOP <strong>OFF (0)</strong></span>
+    <span class="fc-badge fc-badge--green">FLOOD <strong>47 h</strong></span>
     <span class="fc-badge">FLOOD range <strong>3–168 h</strong></span>
     <span class="fc-badge">COST <strong>mesh-wide airtime</strong></span>
   </div>
@@ -526,12 +526,14 @@
     <p class="fc-caption">Zero-hop is a quiet local "I'm here." A flood advert can reach multiple repeaters and consumes shared airtime.</p>
   </div>
   <div class="fc-settings-list" style="margin-top:0.75rem">
-    <div class="fc-setting"><span class="fc-setting-label">Zero-Hop <span style="color:#4a586a">set advert.interval</span></span><span class="fc-setting-value" style="color:#37e08a">60 min</span></div>
-    <div class="fc-setting fc-setting--last"><span class="fc-setting-label">Flood <span style="color:#4a586a">set flood.advert.interval</span></span><span class="fc-setting-value" style="color:#37e08a">3h</span></div>
+    <div class="fc-setting"><span class="fc-setting-label">Zero-Hop <span style="color:#4a586a">set advert.interval</span></span><span class="fc-setting-value" style="color:#37e08a">0 (off)</span></div>
+    <div class="fc-setting fc-setting--last"><span class="fc-setting-label">Flood <span style="color:#4a586a">set flood.advert.interval</span></span><span class="fc-setting-value" style="color:#37e08a">47 h</span></div>
   </div>
-  <p style="font-size:0.85em;color:#76869a;margin-top:0.5rem">3 hours is the minimum enabled flood interval, chosen for NashMesh. It is not the upstream default. As density increases, raise the flood interval to reclaim airtime.</p>
-  <div class="copyable-code" style="margin-top:0.5rem"><pre><code>set advert.interval 60</code></pre></div>
-  <div class="copyable-code"><pre><code>set flood.advert.interval 3</code></pre></div>
+  <p>For stable NashMesh repeaters, <strong>47 hours / zero-hop off</strong> is the proposed network-friendly baseline. It matches the <a href="https://github.com/meshcore-dev/MeshCore/blob/repeater-v1.19.0/docs/cli_commands.md#view-or-change-the-flood-advert-interval">MeshCore 1.19 firmware default</a>, <a href="https://bostonme.sh/docs/MeshCore/meshcore-getting-started/">Greater Boston Mesh</a>, and <a href="https://pugetmesh.org/meshcore/repeater_setup/">Puget Mesh</a>. Compared with our former 3-hour flood interval, this sends about 94% fewer scheduled flood adverts per repeater. The 47-hour timing also shifts the time of day by one hour each cycle. Existing repeaters may retain their older saved values; check them explicitly.</p>
+  <p><strong>Optional exception:</strong> where local discovery or link monitoring genuinely needs periodic zero-hop adverts, use <code>set advert.interval 240</code> (4 hours). For a new repeater, send one manual flood advert after setup rather than keeping a short scheduled interval. Leave the advert-specific flood-hop limit at the firmware default of 8 unless coordinated with local operators.</p>
+  <p style="font-size:0.85em;color:#76869a;margin-top:0.5rem">Nearby groups also reduce advert traffic: <a href="https://tennmesh.com/settings/">TennMesh East TN</a> recommends zero-hop off and a 90-hour flood, while its published Middle/West TN values are still 60 minutes and 3 hours. <a href="https://roanokemesh.org/meshcore-repeaters/">Roanoke VA Mesh</a> recommends 71-hour floods, and <a href="https://www.athensradioclub.org/meshtastic">Northeast Georgia</a> recommends 47-hour floods. This is a proposed NashMesh update, not a claim that every Tennessee group has adopted it.</p>
+  <div class="copyable-code" style="margin-top:0.5rem"><pre><code>set advert.interval 0</code></pre></div>
+  <div class="copyable-code"><pre><code>set flood.advert.interval 47</code></pre></div>
 </div>
 
 ---
@@ -543,7 +545,7 @@
     <span class="fc-badge">ADVERT <strong>name · pos · key</strong></span>
     <span class="fc-badge fc-badge--green">SIGNED <strong>anti-spoof</strong></span>
     <span class="fc-badge">CLIENTS <strong>on demand</strong></span>
-    <span class="fc-badge">REPEATERS <strong>3 h NashMesh flood</strong></span>
+    <span class="fc-badge">REPEATERS <strong>47 h NashMesh flood</strong></span>
   </div>
 </div>
 
