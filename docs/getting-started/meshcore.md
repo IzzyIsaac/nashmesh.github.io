@@ -25,17 +25,17 @@
 <div class="fc-step"><span class="fc-step-num">1</span><span>Attach the correct antenna and flash the latest stable <strong>Repeater</strong> firmware for your exact board using the <a href="https://flasher.meshcore.io">MeshCore Web Flasher</a>. Back up existing configuration and identity before any firmware update.</span></div>
 <div class="fc-step"><span class="fc-step-num">2</span><span>Keep the node connected by USB. Open the <a href="https://config.meshcore.io/">MeshCore USB configurator</a>, connect to its serial port, give it a name and (for a fixed site) set its coordinates. Set a unique admin password before deployment. Leave guest access open only if you intend to share public owner information and status.</span></div>
 <div class="fc-step"><span class="fc-step-num">3</span><span>Set the radio to NashMesh’s preset and reboot. You can use the configurator or enter these individual commands in its Console:</span></div>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code>set radio 910.525,62.5,7,5</code></pre></div>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code>reboot</code></pre></div>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code>get radio</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set radio 910.525,62.5,7,5</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">reboot</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">get radio</code></pre></div>
 <div class="fc-step"><span class="fc-step-num">4</span><span>Set the advert path hash to 2 bytes, and confirm repeating is enabled (if it reports off on an intended repeater, set it on using the configurator). The setting only controls the repeater’s own adverts; firmware 1.14+ forwards all supported hash sizes.</span></div>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code>set path.hash.mode 1</code></pre></div>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code>get repeat</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set path.hash.mode 1</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">get repeat</code></pre></div>
 <div class="fc-step"><span class="fc-step-num">5</span><span>Set the NashMesh advert intervals (local 60 minutes, flood 3 hours).</span></div>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code>set advert.interval 60</code></pre></div>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code>set flood.advert.interval 3</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set advert.interval 60</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set flood.advert.interval 3</code></pre></div>
 <div class="fc-step"><span class="fc-step-num">6</span><span>Set public owner contact information (replace the example). Check the clock before deployment; use the remote app’s clock sync if needed.</span></div>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code>set owner.info N0CALL | contact | site name</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set owner.info N0CALL | contact | site name</code></pre></div>
 <div class="fc-step"><span class="fc-step-num">7</span><span>Send an advert, then confirm the repeater is discovered and you can log in over the mesh using your new password. Export the final configuration and store the identity securely.</span></div>
 <p style="font-size:0.85em;color:#76869a;margin:0.6rem 0 0">Optional: <a href="#repeater-setup">add the proposed region hierarchy</a> after confirming the expected scopes. Advanced tuning is <strong>not required or recommended for every node</strong>; start with the firmware defaults. See <a href="#advanced-settings">Advanced Settings</a> below for reference.</p>
 </div>
@@ -647,12 +647,12 @@
 
 ---
 
-<details id="advanced-settings" markdown="1" class="content-section content-section--b" style="margin:1rem 0">
+<details id="advanced-settings" class="content-section content-section--b" style="margin:1rem 0">
 <summary style="cursor:pointer;font-weight:700;padding:0.5rem 0">ADVANCED SETTINGS (OPTIONAL)</summary>
 
-These controls are reference material for experienced operators who want to experiment or troubleshoot. None of the tuning changes below is required or recommended as a universal setup step. Check the current values, make one change at a time, measure delivery and latency, and roll back if performance drops. See the [official CLI reference](https://docs.meshcore.io/cli_commands/).
+<p>These controls are reference material for experienced operators who want to experiment or troubleshoot. None of the tuning changes below is required or recommended as a universal setup step. Check the current values, make one change at a time, measure delivery and latency, and roll back if performance drops. See the <a href="https://docs.meshcore.io/cli_commands/">official CLI reference</a>.</p>
 
-##### Duty Cycle
+<h5 id="duty-cycle">Duty Cycle</h5>
 
 <div class="fc-card-header">
   <div class="fc-badges">
@@ -667,9 +667,9 @@ These controls are reference material for experienced operators who want to expe
   <p>Duty cycle is the share of time a radio may spend transmitting. After each transmission the firmware holds the radio silent so its long-run on-air time stays under the cap. NashMesh does not recommend changing the default merely to increase airtime. A duty-cycle setting is not permission to transmit; use hardware, antennas, power and modulation that comply with the applicable <a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-C/section-15.247">FCC rules</a> (including other applicable Part 15 provisions).</p>
 </div>
 
----
+<hr>
 
-##### Loop Detection
+<h5 id="loop-detection">Loop Detection</h5>
 
 <div class="fc-card-header">
   <div class="fc-badges">
@@ -722,9 +722,9 @@ These controls are reference material for experienced operators who want to expe
   <div class="copyable-code"><pre><code>get loop.detect</code></pre></div>
 </div>
 
----
+<hr>
 
-##### Multi-Acks
+<h5 id="multi-acks">Multi-Acks</h5>
 
 <div class="fc-card-header">
   <div class="fc-badges">
@@ -740,11 +740,11 @@ These controls are reference material for experienced operators who want to expe
   <div class="copyable-code"><pre><code>get multi.acks</code></pre></div>
 </div>
 
----
+<hr>
 
-### Timing & Signal Tuning
+<h3 id="timing-signal-tuning">Timing &amp; Signal Tuning</h3>
 
-##### RX Delay
+<h5 id="rx-delay">RX Delay</h5>
 
 <div class="fc-card-header">
   <div class="fc-badges">
@@ -761,9 +761,9 @@ These controls are reference material for experienced operators who want to expe
   <div class="copyable-code"><pre><code>get rxdelay</code></pre></div>
 </div>
 
----
+<hr>
 
-##### TX Delay
+<h5 id="tx-delay">TX Delay</h5>
 
 <div class="fc-card-header">
   <div class="fc-badges">
@@ -812,9 +812,9 @@ These controls are reference material for experienced operators who want to expe
   <div class="copyable-code"><pre><code>set direct.txdelay 0.3</code></pre></div>
 </div>
 
----
+<hr>
 
-##### AGC Reset Interval
+<h5 id="agc-reset-interval">AGC Reset Interval</h5>
 
 <div class="fc-card-header">
   <div class="fc-badges">
@@ -831,9 +831,9 @@ These controls are reference material for experienced operators who want to expe
   <div class="copyable-code"><pre><code>get agc.reset.interval</code></pre></div>
 </div>
 
----
+<hr>
 
-#### Reading Your Signal
+<h4 id="reading-your-signal">Reading Your Signal</h4>
 
 <div class="fc-card-header">
   <div class="fc-badges">
@@ -888,9 +888,9 @@ These controls are reference material for experienced operators who want to expe
   </div>
 </div>
 
-#### Power saving (optional)
+<h4 id="power-saving-optional">Power saving (optional)</h4>
 
-Stock MeshCore and custom firmware may offer different power-saving behavior. Check the documentation for your exact hardware and firmware; on a mains-powered repeater, prioritize continuous, reliable reception over power savings. EasySkyMesh features such as RXPS and battery control are specific to that fork; do not assume these commands exist on official builds.
+<p>Stock MeshCore and custom firmware may offer different power-saving behavior. Check the documentation for your exact hardware and firmware; on a mains-powered repeater, prioritize continuous, reliable reception over power savings. EasySkyMesh features such as RXPS and battery control are specific to that fork; do not assume these commands exist on official builds.</p>
 
 </details>
 
@@ -1190,17 +1190,17 @@ Stock MeshCore and custom firmware may offer different power-saving behavior. Ch
 <h4>Add individual regions</h4>
 <p>Run the individual commands from top to bottom. Each has its own copy button.</p>
 <p style="margin:0.65rem 0 0.15rem"><strong>United States</strong></p>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code>region put us</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">region put us</code></pre></div>
 <p style="margin:0.65rem 0 0.15rem"><strong>Southeast</strong></p>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code>region put us-southeast us</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">region put us-southeast us</code></pre></div>
 <p style="margin:0.65rem 0 0.15rem"><strong>Tennessee</strong></p>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code>region put us-tn us-southeast</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">region put us-tn us-southeast</code></pre></div>
 <p style="margin:0.65rem 0 0.15rem"><strong>Middle Tennessee</strong></p>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code>region put us-tn-middle us-tn</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">region put us-tn-middle us-tn</code></pre></div>
 <p style="margin:0.65rem 0 0.15rem"><strong>Nashville metro</strong></p>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code>region put us-tn-bna us-tn-middle</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">region put us-tn-bna us-tn-middle</code></pre></div>
 <p style="margin:0.65rem 0 0.15rem"><strong>NashMesh (standalone)</strong></p>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code>region put nashmesh</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">region put nashmesh</code></pre></div>
 
 <hr style="margin:1.2rem 0">
 <div class="fc-callout" style="margin-top:0.75rem">
@@ -1208,16 +1208,16 @@ Stock MeshCore and custom firmware may offer different power-saving behavior. Ch
   <div style="min-width:0;width:100%">
     <strong>OR ADD ALL WITH ONE COMMAND</strong>
     <p>Verified in MeshCore 1.19.0. Copy the single command below instead of entering the six individual commands. The <code>|*</code> returns to the root so <code>nashmesh</code> is a separate region.</p>
-    <div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code>region def us us-southeast us-tn us-tn-middle us-tn-bna|* nashmesh</code></pre></div>
+    <div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">region def us us-southeast us-tn us-tn-middle us-tn-bna|* nashmesh</code></pre></div>
     <p>Existing named regions may be reparented and set to allow floods; inspect your configuration before running this. If the firmware does not support <code>region def</code>, use the individual commands. See the <a href="https://github.com/meshcore-dev/MeshCore/blob/repeater-v1.19.0/docs/cli_commands.md#define-region-hierarchy-single-line">versioned CLI reference</a>.</p>
   </div>
 </div>
 <hr style="margin:1.2rem 0">
 
 <h4>Verify and save (required for either method)</h4>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code>region</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">region</code></pre></div>
 <p>Confirm the parent relationships and flood permissions; if the reply is truncated, inspect over USB or use <code>region get &lt;name&gt;</code>. A failed bulk operation may have made partial changes. Once correct, save:</p>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code>region save</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">region save</code></pre></div>
 </div>
 
 ---
@@ -1370,9 +1370,9 @@ Stock MeshCore and custom firmware may offer different power-saving behavior. Ch
 <p>Back up your configuration and private identity before firmware changes, and test upgrades on reachable nodes before unattended sites. Select the exact hardware, role and stable firmware in the <a href="https://flasher.meshcore.io">web flasher</a>. Do not erase merely to update.</p>
 <h4>ESP32 repeater / room server — Wi-Fi</h4>
 <div class="fc-step"><span class="fc-step-num">1</span><span>Download the non-merged <code>.bin</code> for your board and role. Log into the target through Remote Management and run:</span></div>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code>start ota</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">start ota</code></pre></div>
 <div class="fc-step"><span class="fc-step-num">2</span><span>Connect your laptop or phone to the MeshCore OTA access point. Open the URL shown in the CLI response (typically this one) and confirm the node name before uploading.</span></div>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code>http://192.168.4.1/update</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">http://192.168.4.1/update</code></pre></div>
 <div class="fc-step"><span class="fc-step-num">3</span><span>Upload the non-merged binary and wait for completion and reboot. A merged binary is for a fresh install, not OTA.</span></div>
 <p><a href="https://blog.meshcore.io/2026/04/01/esp-ota-update">Official ESP32 OTA guide</a></p>
 <h4>nRF52 — Bluetooth DFU</h4>
@@ -1381,8 +1381,8 @@ Stock MeshCore and custom firmware may offer different power-saving behavior. Ch
 <div class="fc-step"><span class="fc-step-num">3</span><span>Wait for the update and reboot. For supported boards, the <a href="https://blog.meshcore.io/2026/04/06/otafix-bootloader">OTAFIX bootloader</a> is recommended for recovery; install and verify it while physical access is available.</span></div>
 <p><a href="https://blog.meshcore.io/2026/04/02/nrf-ota-update">Official nRF OTA guide</a> · <a href="https://docs.meshcore.io/faq/">OTA FAQ</a></p>
 <h4>After updating</h4>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code>ver</code></pre></div>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code>clock</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">ver</code></pre></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">clock</code></pre></div>
 <p>Verify firmware, identity, configuration, reception and clock. For a remote repeater with incorrect time, use <code>clock sync</code>. Do not repeatedly attempt an update on an inaccessible repeater without a recovery plan.</p>
 <p><strong>Advanced:</strong> <a href="https://blog.meshcore.io/2026/12/09/gdfu-intro">GDFU</a> can extend OTA range on supported nRF52840/SX1262 hardware using a special bootloader and local proxy over a direct GFSK link. It is not a standard multi-hop MeshCore update.</p>
 </div>
