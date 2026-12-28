@@ -6,37 +6,41 @@
 
 <div class="content-section content-section--a">
 <h4>Companion</h4>
-<div class="fc-step"><span class="fc-step-num">1</span><span>Attach the correct antenna. Use the <a href="https://flasher.meshcore.io">MeshCore Web Flasher</a> to select your exact hardware and latest stable <strong>Companion (BLE)</strong> firmware. Back up settings and identity before upgrading; do not erase an existing MeshCore node just to update it.</span></div>
-<div class="fc-step"><span class="fc-step-num">2</span><span>Open the official MeshCore app, connect to your node via Bluetooth, and complete onboarding. Give your node a recognizable name. Share your location only if you want it included in adverts. Change any known default BLE PIN when supported.</span></div>
-<div class="fc-step"><span class="fc-step-num">3</span><span>In <strong>Settings → Radio Settings</strong> (Configure Radio), select the USA/Canada preset and verify Nashville’s values. Tap the check mark to save.</span></div>
+<ol class="meshcore-steps">
+<li><div class="meshcore-step-text">Attach the correct antenna. Use the <a href="https://flasher.meshcore.io">MeshCore Web Flasher</a> to select your exact hardware and latest stable <strong>Companion (BLE)</strong> firmware. Back up settings and identity before upgrading; do not erase an existing MeshCore node just to update it.</div></li>
+<li><div class="meshcore-step-text">Open the official MeshCore app, connect to your node via Bluetooth, and complete onboarding. Give your node a recognizable name. Share your location only if you want it included in adverts. Change any known default BLE PIN when supported.</div></li>
+<li><div class="meshcore-step-text">In <strong>Settings → Radio Settings</strong> (Configure Radio), select the USA/Canada preset and verify Nashville’s values. Tap the check mark to save.</div>
 <div class="fc-settings-list" style="margin:0.3rem 0 0.5rem">
   <div class="fc-setting"><span class="fc-setting-label">Frequency</span><span class="fc-setting-value">910.525 MHz</span></div>
   <div class="fc-setting"><span class="fc-setting-label">Bandwidth</span><span class="fc-setting-value">62.5 kHz</span></div>
   <div class="fc-setting"><span class="fc-setting-label">Spreading Factor</span><span class="fc-setting-value">7</span></div>
   <div class="fc-setting fc-setting--last"><span class="fc-setting-label">Coding Rate</span><span class="fc-setting-value">5</span></div>
-</div>
-<div class="fc-step"><span class="fc-step-num">4</span><span>Open <strong>Settings → Network Settings → Default Path Hash Size → 2-byte (max 32 hops)</strong>. Save it after selecting the radio preset, since presets can change the hash size. Requires firmware 1.14+; older repeaters may drop 2-byte packets.</span></div>
-<div class="fc-step"><span class="fc-step-num">5</span><span>Tap the advert/signal icon to announce yourself. Send a zero-hop advert for nearby nodes or a flood advert to reach further. Say hello in Public or try a message on <code>#test</code>; add contacts from Discover for direct messages.</span></div>
+</div></li>
+<li><div class="meshcore-step-text">Open <strong>Settings → Network Settings → Default Path Hash Size → 2-byte (max 32 hops)</strong>. Save it after selecting the radio preset, since presets can change the hash size. Requires firmware 1.14+; older repeaters may drop 2-byte packets.</div></li>
+<li><div class="meshcore-step-text">Tap the advert/signal icon to announce yourself. Send a zero-hop advert for nearby nodes or a flood advert to reach further. Say hello in Public or try a message on <code>#test</code>; add contacts from Discover for direct messages.</div></li>
+</ol>
 <p style="font-size:0.85em;color:#76869a;margin:0.6rem 0 0">Optional: regions are not required to get started. See <a href="#regions">Regions</a> for per-channel scoping; leave default scope unset until your intended routes are confirmed.</p>
 </div>
 
 <div class="content-section content-section--a" style="margin-top:0.5rem">
 <h4>Repeater</h4>
-<div class="fc-step"><span class="fc-step-num">1</span><span>Attach the correct antenna and flash the latest stable <strong>Repeater</strong> firmware for your exact board using the <a href="https://flasher.meshcore.io">MeshCore Web Flasher</a>. Back up existing configuration and identity before any firmware update.</span></div>
-<div class="fc-step"><span class="fc-step-num">2</span><span>Keep the node connected by USB. Open the <a href="https://config.meshcore.io/">MeshCore USB configurator</a>, connect to its serial port, give it a name and (for a fixed site) set its coordinates. Set a unique admin password before deployment. Leave guest access open only if you intend to share public owner information and status.</span></div>
-<div class="fc-step"><span class="fc-step-num">3</span><span>Set the radio to NashMesh’s preset and reboot. You can use the configurator or enter these individual commands in its Console:</span></div>
+<ol class="meshcore-steps">
+<li><div class="meshcore-step-text">Attach the correct antenna and flash the latest stable <strong>Repeater</strong> firmware for your exact board using the <a href="https://flasher.meshcore.io">MeshCore Web Flasher</a>. Back up existing configuration and identity before any firmware update.</div></li>
+<li><div class="meshcore-step-text">Keep the node connected by USB. Open the <a href="https://config.meshcore.io/">MeshCore USB configurator</a>, connect to its serial port, give it a name and (for a fixed site) set its coordinates. Set a unique admin password before deployment. Leave guest access open only if you intend to share public owner information and status.</div></li>
+<li><div class="meshcore-step-text">Set the radio to NashMesh’s preset and reboot. You can use the configurator or enter these individual commands in its Console:</div>
 <div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set radio 910.525,62.5,7,5</code></pre></div>
 <div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">reboot</code></pre></div>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">get radio</code></pre></div>
-<div class="fc-step"><span class="fc-step-num">4</span><span>Set the advert path hash to 2 bytes, and confirm repeating is enabled (if it reports off on an intended repeater, set it on using the configurator). The setting only controls the repeater’s own adverts; firmware 1.14+ forwards all supported hash sizes.</span></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">get radio</code></pre></div></li>
+<li><div class="meshcore-step-text">Set the advert path hash to 2 bytes, and confirm repeating is enabled (if it reports off on an intended repeater, set it on using the configurator). The setting only controls the repeater’s own adverts; firmware 1.14+ forwards all supported hash sizes.</div>
 <div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set path.hash.mode 1</code></pre></div>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">get repeat</code></pre></div>
-<div class="fc-step"><span class="fc-step-num">5</span><span>Set the NashMesh advert intervals (local 60 minutes, flood 3 hours).</span></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">get repeat</code></pre></div></li>
+<li><div class="meshcore-step-text">Set the NashMesh advert intervals (local 60 minutes, flood 3 hours).</div>
 <div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set advert.interval 60</code></pre></div>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set flood.advert.interval 3</code></pre></div>
-<div class="fc-step"><span class="fc-step-num">6</span><span>Set public owner contact information (replace the example). Check the clock before deployment; use the remote app’s clock sync if needed.</span></div>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set owner.info N0CALL | contact | site name</code></pre></div>
-<div class="fc-step"><span class="fc-step-num">7</span><span>Send an advert, then confirm the repeater is discovered and you can log in over the mesh using your new password. Export the final configuration and store the identity securely.</span></div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set flood.advert.interval 3</code></pre></div></li>
+<li><div class="meshcore-step-text">Set public owner contact information (replace the example). Check the clock before deployment; use the remote app’s clock sync if needed.</div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">set owner.info N0CALL | contact | site name</code></pre></div></li>
+<li><div class="meshcore-step-text">Send an advert, then confirm the repeater is discovered and you can log in over the mesh using your new password. Export the final configuration and store the identity securely.</div></li>
+</ol>
 <p style="font-size:0.85em;color:#76869a;margin:0.6rem 0 0">Optional: <a href="#repeater-setup">add the proposed region hierarchy</a> after confirming the expected scopes. Advanced tuning is <strong>not required or recommended for every node</strong>; start with the firmware defaults. See <a href="#advanced-settings">Advanced Settings</a> below for reference.</p>
 </div>
 
@@ -67,16 +71,20 @@
   <div class="fc-steps-grid">
     <div class="fc-steps-col">
       <h4>Companion app</h4>
-      <div class="fc-step"><span class="fc-step-num">1</span><span>Select <strong>USA/Canada</strong> under Radio Settings, then verify the values.</span></div>
-      <div class="fc-step"><span class="fc-step-num">2</span><span>Confirm frequency <strong>910.525</strong>, bandwidth <strong>62.5</strong>, SF <strong>7</strong>, CR <strong>5</strong>.</span></div>
-      <div class="fc-step"><span class="fc-step-num">3</span><span>Match frequency, bandwidth and spreading factor across the mesh. CR5 is the NashMesh default, but coding rate may vary by packet.</span></div>
+      <ol class="meshcore-steps">
+<li><div class="meshcore-step-text">Select <strong>USA/Canada</strong> under Radio Settings, then verify the values.</div></li>
+      <li><div class="meshcore-step-text">Confirm frequency <strong>910.525</strong>, bandwidth <strong>62.5</strong>, SF <strong>7</strong>, CR <strong>5</strong>.</div></li>
+      <li><div class="meshcore-step-text">Match frequency, bandwidth and spreading factor across the mesh. CR5 is the NashMesh default, but coding rate may vary by packet.</div></li>
+</ol>
     </div>
     <div class="fc-steps-col">
       <h4>Repeater (CLI)</h4>
-      <div class="fc-step"><span class="fc-step-num">1</span><span>Set all four radio params in one command, then reboot to apply.</span></div>
+      <ol class="meshcore-steps">
+<li><div class="meshcore-step-text">Set all four radio params in one command, then reboot to apply.</div>
       <div class="copyable-code" style="margin-top:0.5rem"><pre><code>set radio 910.525,62.5,7,5</code></pre></div>
       <div class="copyable-code"><pre><code>reboot</code></pre></div>
-      <div class="copyable-code"><pre><code>get radio</code></pre></div>
+      <div class="copyable-code"><pre><code>get radio</code></pre></div></li>
+</ol>
     </div>
   </div>
   <p>Frequency, bandwidth and spreading factor together define a LoRa <strong>channel</strong>. If these do not match, ordinary MeshCore nodes generally cannot communicate. Coding rate is described separately below.</p>
@@ -1179,7 +1187,7 @@
 <div class="content-section content-section--b">
 <p>Optional: add the proposed regions to a Nashville-area repeater. Inspect the existing table first with <code>region</code>. Keep unrelated regions, and leave unscoped traffic (<code>*</code>) allowed during the transition unless local operators agree otherwise. Use the app’s region management screen or the following CLI methods.</p>
 <p><strong>What the commands mean:</strong> <code>region put &lt;new-region&gt; [parent-region]</code>. The second name is the parent, not a duplicate region. The resulting hierarchy is:</p>
-<pre aria-label="Resulting region hierarchy" style="white-space:pre-wrap;line-height:1.5"><code>*
+<pre class="meshcore-region-tree" aria-label="Resulting region hierarchy"><code>*
 ├── us
 │   └── us-southeast
 │       └── us-tn
@@ -1241,15 +1249,17 @@
 
 <div class="content-section content-section--b" style="margin-top:0.5rem">
   <p><code>region remove &lt;name&gt;</code> &mdash; <code>name</code> is the exact region to delete. Fails if any other region still lists it as a parent-region.</p>
-  <div class="fc-step"><span class="fc-step-num">1</span><span>Remove the child-region, then the parent-region being replaced:</span></div>
+  <ol class="meshcore-steps">
+<li><div class="meshcore-step-text">Remove the child-region, then the parent-region being replaced:</div>
   <div class="copyable-code" style="margin:0.2rem 0 0.2rem"><pre><code>region remove us-tn-bna</code></pre></div>
-  <div class="copyable-code" style="margin:0 0 0.5rem"><pre><code>region remove us-tn-mid</code></pre></div>
-  <div class="fc-step"><span class="fc-step-num">2</span><span>Add the renamed parent-region and its child-region back:</span></div>
+  <div class="copyable-code" style="margin:0 0 0.5rem"><pre><code>region remove us-tn-mid</code></pre></div></li>
+  <li><div class="meshcore-step-text">Add the renamed parent-region and its child-region back:</div>
   <div class="copyable-code" style="margin:0.2rem 0 0.2rem"><pre><code>region put us-tn-middle us-tn</code></pre></div>
-  <div class="copyable-code" style="margin:0 0 0.5rem"><pre><code>region put us-tn-bna us-tn-middle</code></pre></div>
-  <div class="fc-step"><span class="fc-step-num">3</span><span>Review the table and save to flash when correct:</span></div>
+  <div class="copyable-code" style="margin:0 0 0.5rem"><pre><code>region put us-tn-bna us-tn-middle</code></pre></div></li>
+  <li><div class="meshcore-step-text">Review the table and save to flash when correct:</div>
   <div class="copyable-code"><pre><code>region</code></pre></div>
-  <div class="copyable-code"><pre><code>region save</code></pre></div>
+  <div class="copyable-code"><pre><code>region save</code></pre></div></li>
+</ol>
   <p>For USB serial only, <code>region list allowed</code> also lists enabled regions.</p>
 </div>
 
@@ -1369,16 +1379,20 @@
 <div class="content-section content-section--b">
 <p>Back up your configuration and private identity before firmware changes, and test upgrades on reachable nodes before unattended sites. Select the exact hardware, role and stable firmware in the <a href="https://flasher.meshcore.io">web flasher</a>. Do not erase merely to update.</p>
 <h4>ESP32 repeater / room server — Wi-Fi</h4>
-<div class="fc-step"><span class="fc-step-num">1</span><span>Download the non-merged <code>.bin</code> for your board and role. Log into the target through Remote Management and run:</span></div>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">start ota</code></pre></div>
-<div class="fc-step"><span class="fc-step-num">2</span><span>Connect your laptop or phone to the MeshCore OTA access point. Open the URL shown in the CLI response (typically this one) and confirm the node name before uploading.</span></div>
-<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">http://192.168.4.1/update</code></pre></div>
-<div class="fc-step"><span class="fc-step-num">3</span><span>Upload the non-merged binary and wait for completion and reboot. A merged binary is for a fresh install, not OTA.</span></div>
+<ol class="meshcore-steps">
+<li><div class="meshcore-step-text">Download the non-merged <code>.bin</code> for your board and role. Log into the target through Remote Management and run:</div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">start ota</code></pre></div></li>
+<li><div class="meshcore-step-text">Connect your laptop or phone to the MeshCore OTA access point. Open the URL shown in the CLI response (typically this one) and confirm the node name before uploading.</div>
+<div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">http://192.168.4.1/update</code></pre></div></li>
+<li><div class="meshcore-step-text">Upload the non-merged binary and wait for completion and reboot. A merged binary is for a fresh install, not OTA.</div></li>
+</ol>
 <p><a href="https://blog.meshcore.io/2026/04/01/esp-ota-update">Official ESP32 OTA guide</a></p>
 <h4>nRF52 — Bluetooth DFU</h4>
-<div class="fc-step"><span class="fc-step-num">1</span><span>Download the firmware <code>.zip</code> for the exact board and role (do not unzip). Use the Nordic nRF Device Firmware Update app on <a href="https://apps.apple.com/us/app/nrf-device-firmware-update/id1624454660">iOS</a> or Android. OTA is supported for repeaters/room servers and supported companion boards running firmware 1.15+.</span></div>
-<div class="fc-step"><span class="fc-step-num">2</span><span>For a repeater, log in and run <code>start ota</code>. For a supported companion, use its firmware update/DFU procedure. Select the correct device in the DFU app while within Bluetooth range. Follow the recommended DFU settings in the official guide, then upload the ZIP.</span></div>
-<div class="fc-step"><span class="fc-step-num">3</span><span>Wait for the update and reboot. For supported boards, the <a href="https://blog.meshcore.io/2026/04/06/otafix-bootloader">OTAFIX bootloader</a> is recommended for recovery; install and verify it while physical access is available.</span></div>
+<ol class="meshcore-steps">
+<li><div class="meshcore-step-text">Download the firmware <code>.zip</code> for the exact board and role (do not unzip). Use the Nordic nRF Device Firmware Update app on <a href="https://apps.apple.com/us/app/nrf-device-firmware-update/id1624454660">iOS</a> or Android. OTA is supported for repeaters/room servers and supported companion boards running firmware 1.15+.</div></li>
+<li><div class="meshcore-step-text">For a repeater, log in and run <code>start ota</code>. For a supported companion, use its firmware update/DFU procedure. Select the correct device in the DFU app while within Bluetooth range. Follow the recommended DFU settings in the official guide, then upload the ZIP.</div></li>
+<li><div class="meshcore-step-text">Wait for the update and reboot. For supported boards, the <a href="https://blog.meshcore.io/2026/04/06/otafix-bootloader">OTAFIX bootloader</a> is recommended for recovery; install and verify it while physical access is available.</div></li>
+</ol>
 <p><a href="https://blog.meshcore.io/2026/04/02/nrf-ota-update">Official nRF OTA guide</a> · <a href="https://docs.meshcore.io/faq/">OTA FAQ</a></p>
 <h4>After updating</h4>
 <div class="copyable-code"><pre style="padding-right:5.6rem !important;white-space:pre-wrap;overflow-wrap:anywhere"><code style="white-space:inherit;overflow-wrap:inherit">ver</code></pre></div>
