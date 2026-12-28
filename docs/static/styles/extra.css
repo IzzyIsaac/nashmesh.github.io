@@ -5024,3 +5024,48 @@ body[data-theme="light"] pre.meshcore-region-tree {
   border-color: #b7cfe2;
   color: #193c56 !important;
 }
+
+
+/* MeshCore quick-reference metadata is informational, not interactive.
+   Keep the visual treatment of buttons for real controls such as Copy. */
+.fc-card-header.meshcore-card-meta {
+  padding: 0.25rem 0 0.5rem;
+  margin: 0.3rem 0 0.45rem;
+}
+.meshcore-card-meta .fc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.4rem;
+}
+.meshcore-card-meta .fc-badge,
+.meshcore-card-meta .fc-badge--green {
+  display: inline-block;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0;
+  color: #a4b3c3 !important;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  letter-spacing: 0.015em;
+  overflow-wrap: anywhere;
+  cursor: default;
+}
+.meshcore-card-meta .fc-badge strong {
+  color: #e2edf7 !important;
+  font-weight: 700;
+}
+body[data-theme="light"] .meshcore-card-meta .fc-badge {
+  color: #46596b !important;
+}
+body[data-theme="light"] .meshcore-card-meta .fc-badge strong {
+  color: #122d42 !important;
+}
+@media (max-width: 600px) {
+  .meshcore-card-meta .fc-badges {
+    gap: 0.3rem 0.9rem;
+  }
+}

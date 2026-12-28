@@ -56,7 +56,7 @@
 
 ##### Radio Settings
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">PRESET <strong>USA/Canada</strong></span>
     <span class="fc-badge">FREQ <strong>910.525 MHz</strong></span>
@@ -138,7 +138,7 @@
 
 #### Frequency
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">NASHMESH <strong>910.525 MHz</strong></span>
     <span class="fc-badge">BAND <strong>US 902–928</strong></span>
@@ -186,7 +186,7 @@
 
 #### Bandwidth
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">NASHMESH <strong>62.5 kHz</strong></span>
   </div>
@@ -260,7 +260,7 @@
 
 #### Spreading Factor
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">NASHMESH <strong>SF7</strong></span>
     <span class="fc-badge">RULE <strong>each +1 ≈ 2× airtime</strong></span>
@@ -357,7 +357,7 @@
 
 #### Coding Rate
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">DEFAULT <strong>CR5 (4/5)</strong></span>
     <span class="fc-badge fc-badge--green">PER-PACKET <strong>· mixable</strong></span>
@@ -436,7 +436,7 @@
 
 ##### Airtime
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">TYPE <strong>shared resource</strong></span>
     <span class="fc-badge">RULE <strong>one TX at a time</strong></span>
@@ -485,7 +485,7 @@
 
 ##### Advert Intervals
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">ZERO-HOP <strong>240 min</strong></span>
     <span class="fc-badge fc-badge--green">FLOOD <strong>47 h</strong></span>
@@ -540,7 +540,7 @@
 
 #### Discovery & Adverts
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge">ADVERT <strong>name · pos · key</strong></span>
     <span class="fc-badge fc-badge--green">SIGNED <strong>anti-spoof</strong></span>
@@ -579,7 +579,7 @@
 
 #### Path Hash Mode
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">RECOMMENDED <strong>2-byte</strong></span>
     <span class="fc-badge">DEFAULT <strong>0 (1-byte)</strong></span>
@@ -664,7 +664,7 @@
 
 <h5 id="duty-cycle">Duty Cycle</h5>
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">FIRMWARE DEFAULT <strong>50%</strong></span>
     <span class="fc-badge">RANGE <strong>1–100%</strong></span>
@@ -681,7 +681,7 @@
 
 <h5 id="loop-detection">Loop Detection</h5>
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge">DEFAULT <strong>off</strong></span>
     <span class="fc-badge">PAIRS <strong>path hash mode</strong></span>
@@ -736,7 +736,7 @@
 
 <h5 id="multi-acks">Multi-Acks</h5>
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge">OPTIONAL EXAMPLE <strong>1 (on)</strong></span>
     <span class="fc-badge">DEFAULT <strong>0 (off)</strong></span>
@@ -756,7 +756,7 @@
 
 <h5 id="rx-delay">RX Delay</h5>
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge">OPTIONAL EXAMPLE <strong>3</strong></span>
     <span class="fc-badge">DEFAULT <strong>0</strong></span>
@@ -775,7 +775,7 @@
 
 <h5 id="tx-delay">TX Delay</h5>
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">TUNED BY <strong>neighbor count</strong></span>
     <span class="fc-badge">UPSTREAM REPEATER DEFAULT <strong>0.5 / 0.3</strong></span>
@@ -826,7 +826,7 @@
 
 <h5 id="agc-reset-interval">AGC Reset Interval</h5>
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge">OPTIONAL EXAMPLE <strong>4 sec</strong></span>
     <span class="fc-badge">DEFAULT <strong>0 (off)</strong></span>
@@ -845,7 +845,7 @@
 
 <h4 id="reading-your-signal">Reading Your Signal</h4>
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">SOURCE <strong>USB stats-radio / remote Status</strong></span>
     <span class="fc-badge">UNITS <strong>dBm · dB</strong></span>
@@ -910,7 +910,7 @@
 
 ##### Access & Admin
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">ADMIN <strong>full control</strong></span>
     <span class="fc-badge">GUEST <strong>limited access</strong></span>
@@ -928,7 +928,7 @@
 
 ##### Owner Info
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">COMMAND <strong>set owner.info</strong></span>
     <span class="fc-badge">FIRMWARE <strong>1.12+</strong></span>
@@ -947,7 +947,7 @@
 
 #### Direct Messages
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">PRIVATE <strong>1-to-1</strong></span>
     <span class="fc-badge fc-badge--green">END-TO-END <strong>encrypted</strong></span>
@@ -963,7 +963,7 @@
 
 #### Channels
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">TYPE <strong>group · shared key</strong></span>
     <span class="fc-badge">NASHMESH <strong>#tn-* · #bna-*</strong></span>
@@ -1000,7 +1000,7 @@
 
 #### Channels vs Regions
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge">CHANNELS <strong>1-byte hash</strong></span>
     <span class="fc-badge">REGIONS <strong>2-byte hash</strong></span>
@@ -1075,7 +1075,7 @@
 
 #### Hierarchy & Propagation
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">TOP-DOWN <strong>cascades to child-regions</strong></span>
     <span class="fc-badge">BOTTOM-UP <strong>blocked at parent-region</strong></span>
@@ -1136,7 +1136,7 @@
 
 #### Proposed Regions
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge">STATUS <strong>proposed</strong></span>
     <span class="fc-badge">FROM <strong>Aug 19, 2026 meetup</strong></span>
@@ -1234,7 +1234,7 @@
 
 #### Editing Regions
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">COMMAND <strong>region remove</strong></span>
     <span class="fc-badge">SAVE <strong>region save</strong></span>
@@ -1269,7 +1269,7 @@
 
 #### Tips
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge">DISCOVER <strong>region selector → Discover Regions</strong></span>
     <span class="fc-badge">TAG <strong>Show Channel Message Region Scopes</strong></span>
@@ -1298,7 +1298,7 @@
 
 ##### Weather Bot
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">HOME <strong>Nashville</strong></span>
     <span class="fc-badge">US wx</span>
@@ -1345,7 +1345,7 @@
 
 ##### Test Bot
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">CHECK <strong>test · ping</strong></span>
     <span class="fc-badge fc-badge--green">PATHS <strong>tracer · path</strong></span>
@@ -1407,7 +1407,7 @@
 
 #### Troubleshooting
 
-<div class="fc-card-header">
+<div class="fc-card-header meshcore-card-meta">
   <div class="fc-badges">
     <span class="fc-badge fc-badge--green">START <strong>radio match</strong></span>
     <span class="fc-badge">THEN <strong>discovery</strong></span>
